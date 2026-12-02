@@ -1,3 +1,36 @@
+// Al enviar un formulario (guardar, registrar, anular, iniciar sesión...) el botón muestra
+// un círculo girando y no se puede presionar otra vez, así no se registra nada dos veces.
+// Los filtros (GET) y los formularios que se cancelan (confirm o validación) no se tocan.
+document.addEventListener('submit', (e) => {
+  const form = e.target;
+  if (e.defaultPrevented || form.method.toLowerCase() !== 'post' || form.target === '_blank') return;
+
+  // Si ya se estaba enviando, se ignora el segundo clic
+  if (form.dataset.enviando) {
+    e.preventDefault();
+    return;
+  }
+  form.dataset.enviando = '1';
+
+  const boton = e.submitter ?? form.querySelector('[type="submit"]');
+  if (!boton) return;
+  boton.dataset.textoOriginal = boton.innerHTML;
+  boton.classList.add('is-cargando');
+  boton.setAttribute('aria-disabled', 'true');
+  boton.innerHTML = `<span class="spinner-border me-1" aria-hidden="true"></span>${boton.textContent.trim()}`;
+});
+
+// Al volver con el botón "Atrás" del navegador, los botones vuelven a la normalidad
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  document.querySelectorAll('.is-cargando').forEach((boton) => {
+    boton.innerHTML = boton.dataset.textoOriginal;
+    boton.classList.remove('is-cargando');
+    boton.removeAttribute('aria-disabled');
+  });
+  document.querySelectorAll('form[data-enviando]').forEach((form) => delete form.dataset.enviando);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
   const escritorio = window.matchMedia('(min-width: 992px)');

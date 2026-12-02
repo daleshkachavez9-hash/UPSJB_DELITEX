@@ -4,7 +4,7 @@
 // Las pantallas (pedidos, ventas, pagos...) siempre se piden al servidor para que los datos estén al día.
 
 // Si se cambia la lista de archivos, subir la versión (delitex-v2, delitex-v3...)
-const CACHE = 'delitex-v2';
+const CACHE = 'delitex-v3';
 
 const ARCHIVOS = [
     '/offline',

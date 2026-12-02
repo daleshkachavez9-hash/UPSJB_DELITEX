@@ -13562,3 +13562,68 @@ img.brand-logo {
 .paginacion-delitex nav > .d-sm-flex { align-items: center; gap: .75rem; }
 .paginacion-delitex .pagination { margin-bottom: 0; }
 .paginacion-delitex p.small { margin-bottom: 0; color: #526681; }
+
+/* ===== Movimiento: transiciones suaves al navegar y al presionar ===== */
+
+/* Fondo crema también detrás de la página: no hay destello blanco al cambiar de pantalla */
+html { background-color: #F8F5F0; }
+
+/* Cambio de pantalla: el navegador funde una pantalla con la otra (View Transitions de Chrome y Edge).
+   El menú lateral se queda quieto, la barra superior cambia su título suavemente
+   y el contenido aparece subiendo un poco. */
+@view-transition { navigation: auto; }
+.app-sidebar { view-transition-name: menu-lateral; }
+.app-topbar { view-transition-name: barra-superior; }
+::view-transition-group(menu-lateral),
+::view-transition-old(menu-lateral),
+::view-transition-new(menu-lateral) { animation: none; }
+::view-transition-group(barra-superior) { animation-duration: .25s; }
+::view-transition-old(root) { animation: dx-salir .16s ease-in both; }
+::view-transition-new(root) { animation: dx-entrar .34s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes dx-salir { to { opacity: 0; } }
+@keyframes dx-entrar { from { opacity: 0; transform: translateY(10px); } }
+
+/* Botones: cambian de color suavemente y se "hunden" un poco al presionarlos */
+.btn {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.btn:active:not(:disabled):not(.disabled) { transform: scale(.97); }
+.btn-primary:hover, .btn-primary:focus-visible { box-shadow: 0 .4rem 1rem rgba(63, 102, 144, .22); }
+.btn-icon { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.btn-icon:active { transform: scale(.92); }
+
+/* Botón mientras se guarda: muestra un círculo girando y no se puede presionar otra vez */
+.btn.is-cargando { pointer-events: none; opacity: .85; }
+.btn.is-cargando .spinner-border { width: .9rem; height: .9rem; border-width: .14em; vertical-align: -.1em; }
+
+/* Menú lateral: el ícono se mueve un poco al pasar el mouse y la opción se hunde al presionar */
+.sidebar-nav .sidebar-link { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.sidebar-nav .sidebar-link .bi { transition: transform .2s ease; }
+.sidebar-nav .sidebar-link:hover .bi { transform: translateX(2px); }
+.sidebar-nav .sidebar-link:active { transform: scale(.98); }
+
+/* Menús de acciones (los tres puntos): aparecen deslizándose */
+.dropdown-menu.show { animation: dx-desplegar .16s ease-out; }
+@keyframes dx-desplegar { from { opacity: 0; translate: 0 -6px; } }
+.dropdown-item { transition: background-color .15s ease, color .15s ease; }
+
+/* Ventanas (Buscar cliente, Cerrar sesión): entran con un pequeño acercamiento */
+.modal.fade .modal-dialog { transform: translateY(14px) scale(.97); transition: transform .28s cubic-bezier(.2, .7, .3, 1); }
+.modal.show .modal-dialog { transform: none; }
+
+/* Filas de las tablas, páginas y campos: cambios de color suaves */
+.table-delitex tbody tr, .table-delitex tbody td { transition: background-color .15s ease; }
+.page-link { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.form-control, .form-select, .form-check-input { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+
+/* Mensajes (guardado correctamente, errores): aparecen suavemente */
+.alert { animation: dx-entrar .3s cubic-bezier(.2, .7, .3, 1) both; }
+
+/* Si la PC tiene activado "reducir movimiento", no se anima nada */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .btn:active, .btn-icon:active, .sidebar-nav .sidebar-link:active { transform: none; }
+  .sidebar-nav .sidebar-link:hover .bi { transform: none; }
+  .dropdown-menu.show, .alert { animation: none; }
+  .modal.fade .modal-dialog { transition: none; }
+}
