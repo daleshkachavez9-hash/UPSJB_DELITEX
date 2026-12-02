@@ -17,7 +17,7 @@
     <span class="module-icon soft-lavanda"><i class="bi bi-boxes"></i></span>
     <div>
       <h3>Productos registrados</h3>
-      <p>Total de registros encontrados: {{ $products->count() }}</p>
+      <p>Total de registros encontrados: {{ $products->total() }}</p>
     </div>
     <a href="{{ route('products.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-plus-lg me-1"></i> Nuevo registro
@@ -74,7 +74,7 @@
         <tbody>
           @forelse ($products as $product)
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $products->firstItem() + $loop->index }}</td>
               <td class="text-center">
                 @if ($product->image)
                   <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
@@ -131,6 +131,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $products])
   </div>
 </div>
 @endsection

@@ -15,11 +15,28 @@ class PaymentController extends Controller
     const TIPOS = ['Efectivo', 'Yape', 'Plin', 'Transferencia', 'Tarjeta'];
 
     // Listado de pagos (con el pedido y su cliente cargados)
-    public function index()
+    public function index(Request $request)
     {
-        $payments = Payment::with('order.customer')->latest('payment_date')->latest('id')->get();
+        // Búsqueda por Nº de pedido, DNI o RUC, o nombre del cliente, y filtro por forma de pago
+        $payments = Payment::with('order.customer')
+            ->when($request->search, function ($query, $search) {
+                $numero = (int) ltrim($search, '0');
+                $query->where(function ($q) use ($search, $numero) {
+                    $q->whereHas('order.customer', fn ($c) => $c->where('document_number', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%"));
+                    if ($numero > 0) {
+                        $q->orWhere('order_id', $numero);
+                    }
+                });
+            })
+            ->when($request->payment_type, fn ($query, $tipo) => $query->where('payment_type', $tipo))
+            ->latest('payment_date')
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
+        $tipos = self::TIPOS;
 
-        return view('gestion.payments.index', compact('payments'));
+        return view('gestion.payments.index', compact('payments', 'tipos'));
     }
 
     // Formulario para registrar un pago

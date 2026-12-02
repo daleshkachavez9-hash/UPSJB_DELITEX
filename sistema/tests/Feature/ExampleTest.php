@@ -2,18 +2,19 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    // Sin iniciar sesión, el sistema manda al login
+    public function test_sin_sesion_redirige_al_login(): void
     {
-        $response = $this->get('/');
+        $this->get('/')->assertRedirect(route('login'));
+    }
 
-        $response->assertStatus(200);
+    // La pantalla de inicio de sesión carga para cualquiera
+    public function test_la_pantalla_de_login_carga(): void
+    {
+        $this->get('/login')->assertOk()->assertSee('DELITEX');
     }
 }

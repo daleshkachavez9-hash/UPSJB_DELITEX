@@ -15,9 +15,26 @@ use Illuminate\Validation\ValidationException;
 class SaleController extends Controller
 {
     // Listado de ventas (con cliente y vendedor cargados)
-    public function index()
+    public function index(Request $request)
     {
-        $sales = Sale::with(['customer', 'user'])->latest('date')->get();
+        // Búsqueda por Nº de venta o de pedido, DNI o RUC, o nombre del cliente, y filtro por tipo de venta
+        $sales = Sale::with(['customer', 'user'])
+            ->when($request->search, function ($query, $search) {
+                $numero = (int) ltrim($search, '0');
+                $query->where(function ($q) use ($search, $numero) {
+                    $q->whereHas('customer', fn ($c) => $c->where('document_number', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%"));
+                    if ($numero > 0) {
+                        $q->orWhere('id', $numero)->orWhere('order_id', $numero);
+                    }
+                });
+            })
+            ->when($request->origin === 'directa', fn ($query) => $query->whereNull('order_id'))
+            ->when($request->origin === 'pedido', fn ($query) => $query->whereNotNull('order_id'))
+            ->latest('date')
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
 
         return view('gestion.sales.index', compact('sales'));
     }

@@ -16,7 +16,7 @@
     <span class="module-icon soft-azul"><i class="bi bi-clipboard-check"></i></span>
     <div>
       <h3>Pedidos registrados</h3>
-      <p>Total de registros encontrados: {{ $orders->count() }}</p>
+      <p>Total de registros encontrados: {{ $orders->total() }}</p>
     </div>
     @can('modulo', 'pedidos')
       <a href="{{ route('orders.create') }}" class="btn btn-primary ms-auto">
@@ -111,6 +111,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $orders])
   </div>
 </div>
 @endsection

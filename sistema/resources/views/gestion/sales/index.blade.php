@@ -17,12 +17,34 @@
     <span class="module-icon soft-rosa"><i class="bi bi-cart3"></i></span>
     <div>
       <h3>Ventas registradas</h3>
-      <p>Total de registros encontrados: {{ $sales->count() }}</p>
+      <p>Total de registros encontrados: {{ $sales->total() }}</p>
     </div>
     <a href="{{ route('sales.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-plus-lg me-1"></i> Nueva venta
     </a>
   </div>
+
+  {{-- Filtros por GET: quedan en la URL y se mantienen al cambiar de página --}}
+  <div class="card-body pb-0">
+    <form action="{{ route('sales.index') }}" method="GET" class="row g-2 align-items-center">
+      <div class="col-12 col-md-6">
+        <input type="text" name="search" class="form-control" placeholder="Buscar por Nº de venta o de pedido, DNI o RUC, o nombre del cliente"
+               value="{{ request('search') }}">
+      </div>
+      <div class="col-12 col-md-3">
+        <select name="origin" class="form-select">
+          <option value="">Todas las ventas</option>
+          <option value="directa" @selected(request('origin') === 'directa')>Venta directa</option>
+          <option value="pedido" @selected(request('origin') === 'pedido')>Venta de pedido</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3 d-flex gap-1">
+        <button type="submit" class="btn btn-outline-primary w-100" title="Buscar"><i class="bi bi-search"></i></button>
+        <a href="{{ route('sales.index') }}" class="btn btn-outline-secondary w-100" title="Limpiar filtros"><i class="bi bi-x-lg"></i></a>
+      </div>
+    </form>
+  </div>
+
   <div class="card-body px-0 pb-0">
     <div class="table-responsive">
       <table class="table table-hover table-delitex">
@@ -39,7 +61,7 @@
         <tbody>
           @forelse ($sales as $sale)
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $sales->firstItem() + $loop->index }}</td>
               <td class="text-center">{{ $sale->date->format('d/m/Y H:i') }}</td>
               <td>{{ $sale->customer->name }}</td>
               <td>{{ $sale->user->name }}</td>
@@ -77,6 +99,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $sales])
   </div>
 </div>
 @endsection

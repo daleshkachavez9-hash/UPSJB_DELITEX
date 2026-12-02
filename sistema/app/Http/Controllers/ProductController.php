@@ -28,7 +28,8 @@ class ProductController extends Controller
                 $query->whereHas('inventory', fn ($q) => $q->whereColumn('current_stock', '<=', 'minimum_stock'));
             })
             ->orderBy('name')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         // Para llenar el <select> del filtro
         $categories = Category::orderBy('name')->get();

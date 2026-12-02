@@ -17,7 +17,7 @@
     <span class="module-icon soft-azul"><i class="bi bi-box-seam"></i></span>
     <div>
       <h3>Control de inventario</h3>
-      <p>Total de registros encontrados: {{ $inventories->count() }}</p>
+      <p>Total de registros encontrados: {{ $inventories->total() }}</p>
     </div>
     <a href="{{ route('inventories.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-plus-lg me-1"></i> Nuevo registro
@@ -63,7 +63,7 @@
         <tbody>
           @forelse ($inventories as $inventory)
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $inventories->firstItem() + $loop->index }}</td>
               <td>{{ $inventory->product->name }}</td>
               <td>{{ $inventory->product->category->name }}</td>
               <td class="text-center">{{ rtrim(rtrim($inventory->current_stock, '0'), '.') }} {{ $inventory->product->unit }}</td>
@@ -110,6 +110,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $inventories])
   </div>
 </div>
 @endsection

@@ -1,5 +1,12 @@
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
+/* Letra Nunito guardada en el proyecto (public/fonts): se ve igual sin internet */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+}
 /*!
  * Bootstrap  v5.3.8 (https://getbootstrap.com/)
  * Copyright 2011-2025 The Bootstrap Authors
@@ -13487,3 +13494,136 @@ img.brand-logo {
 @keyframes bienvenida-entrada { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bienvenida-fondo { animation: none; } }
 @media (max-width: 400px) { .bienvenida-card { padding: 1.75rem 1.25rem; } .bienvenida-card h2 { font-size: 1.3rem; } }
+
+/* Dashboard: tarjetas de gráficos (Chart.js) */
+.chart-card { height: 100%; }
+.chart-card .card-body { display: flex; flex-direction: column; padding: 1.25rem 1.35rem; }
+.chart-head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.chart-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: .75rem;
+  font-size: 1.2rem;
+}
+.chart-title { font-size: 1.02rem; font-weight: 800; color: #2B3A52; margin: 0; }
+.chart-sub { font-size: .82rem; color: #526681; margin: .1rem 0 0; }
+.chart-kpis { display: flex; gap: 1.5rem; margin-left: auto; text-align: right; }
+.chart-kpi-value { font-size: 1.15rem; font-weight: 800; color: #2B3A52; line-height: 1.2; }
+.chart-kpi-label { font-size: .75rem; color: #526681; text-transform: uppercase; letter-spacing: .04em; }
+.chart-box { position: relative; height: 260px; }
+.chart-box-lg { height: 300px; }
+.chart-box-dona { height: 210px; }
+.chart-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.chart-centro-valor { font-size: 2rem; font-weight: 800; color: #2B3A52; line-height: 1; }
+.chart-centro-texto { font-size: .8rem; color: #526681; }
+.chart-leyenda { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .45rem; }
+.chart-leyenda li { display: flex; align-items: center; gap: .55rem; font-size: .88rem; color: #3A4659; }
+.chart-leyenda strong { margin-left: auto; color: #2B3A52; }
+.chart-punto { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.chart-vacio {
+  flex: 1;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  text-align: center;
+  color: #526681;
+  background: #F8F5F0;
+  border-radius: .75rem;
+  font-size: .9rem;
+}
+.chart-vacio i { font-size: 1.8rem; color: #9BBDE0; }
+@media (max-width: 575.98px) {
+  .chart-kpis { margin-left: 0; text-align: left; width: 100%; }
+  .chart-box-lg { height: 240px; }
+}
+
+/* Reporte de ventas: botones para exportar */
+.btn-export-pdf { background: #F3DDE1; color: #8F3A4D; border-color: #F3DDE1; font-weight: 700; }
+.btn-export-pdf:hover, .btn-export-pdf:focus-visible { background: #8F3A4D; color: #fff; border-color: #8F3A4D; }
+.btn-export-excel { background: #DDEDE5; color: #2E6A4E; border-color: #DDEDE5; font-weight: 700; }
+.btn-export-excel:hover, .btn-export-excel:focus-visible { background: #2E6A4E; color: #fff; border-color: #2E6A4E; }
+
+/* Listas: páginas debajo de la tabla */
+.paginacion-delitex { padding: .75rem 1.25rem 1.25rem; border-top: 1px solid #EEE8DF; }
+.paginacion-delitex nav > .d-sm-flex { align-items: center; gap: .75rem; }
+.paginacion-delitex .pagination { margin-bottom: 0; }
+.paginacion-delitex p.small { margin-bottom: 0; color: #526681; }
+
+/* ===== Movimiento: transiciones suaves al navegar y al presionar ===== */
+
+/* Fondo crema también detrás de la página: no hay destello blanco al cambiar de pantalla */
+html { background-color: #F8F5F0; }
+
+/* Cambio de pantalla: el navegador funde una pantalla con la otra (View Transitions de Chrome y Edge).
+   El menú lateral se queda quieto, la barra superior cambia su título suavemente
+   y el contenido aparece subiendo un poco. */
+@view-transition { navigation: auto; }
+.app-sidebar { view-transition-name: menu-lateral; }
+.app-topbar { view-transition-name: barra-superior; }
+::view-transition-group(menu-lateral),
+::view-transition-old(menu-lateral),
+::view-transition-new(menu-lateral) { animation: none; }
+::view-transition-group(barra-superior) { animation-duration: .15s; }
+::view-transition-old(root) { animation: dx-salir .1s ease-in both; }
+::view-transition-new(root) { animation: dx-entrar .2s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes dx-salir { to { opacity: 0; } }
+@keyframes dx-entrar { from { opacity: 0; transform: translateY(6px); } }
+
+/* Botones: cambian de color suavemente y se "hunden" un poco al presionarlos */
+.btn {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.btn:active:not(:disabled):not(.disabled) { transform: scale(.97); }
+.btn-primary:hover, .btn-primary:focus-visible { box-shadow: 0 .4rem 1rem rgba(63, 102, 144, .22); }
+.btn-icon { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.btn-icon:active { transform: scale(.92); }
+
+/* Botón mientras se guarda: muestra un círculo girando y no se puede presionar otra vez */
+.btn.is-cargando { pointer-events: none; opacity: .85; }
+.btn.is-cargando .spinner-border { width: .9rem; height: .9rem; border-width: .14em; vertical-align: -.1em; }
+
+/* Menú lateral: el ícono se mueve un poco al pasar el mouse y la opción se hunde al presionar */
+.sidebar-nav .sidebar-link { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.sidebar-nav .sidebar-link .bi { transition: transform .2s ease; }
+.sidebar-nav .sidebar-link:hover .bi { transform: translateX(2px); }
+.sidebar-nav .sidebar-link:active { transform: scale(.98); }
+
+/* Menús de acciones (los tres puntos): aparecen deslizándose */
+.dropdown-menu.show { animation: dx-desplegar .16s ease-out; }
+@keyframes dx-desplegar { from { opacity: 0; translate: 0 -6px; } }
+.dropdown-item { transition: background-color .15s ease, color .15s ease; }
+
+/* Ventanas (Buscar cliente, Cerrar sesión): entran con un pequeño acercamiento */
+.modal.fade .modal-dialog { transform: translateY(14px) scale(.97); transition: transform .28s cubic-bezier(.2, .7, .3, 1); }
+.modal.show .modal-dialog { transform: none; }
+
+/* Filas de las tablas, páginas y campos: cambios de color suaves */
+.table-delitex tbody tr, .table-delitex tbody td { transition: background-color .15s ease; }
+.page-link { transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.form-control, .form-select, .form-check-input { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+
+/* Mensajes (guardado correctamente, errores): aparecen suavemente */
+.alert { animation: dx-entrar .3s cubic-bezier(.2, .7, .3, 1) both; }
+
+/* Si la PC tiene activado "reducir movimiento", no se anima nada */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .btn:active, .btn-icon:active, .sidebar-nav .sidebar-link:active { transform: none; }
+  .sidebar-nav .sidebar-link:hover .bi { transform: none; }
+  .dropdown-menu.show, .alert { animation: none; }
+  .modal.fade .modal-dialog { transition: none; }
+}

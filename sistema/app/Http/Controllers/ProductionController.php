@@ -31,7 +31,8 @@ class ProductionController extends Controller
             ->when($request->status, fn ($query, $status) => $query->where('status', $status))
             ->orderByRaw("FIELD(status, 'en_proceso', 'pendiente', 'terminado')")
             ->latest('id')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         $etapas = Production::ETAPAS;
         $estados = Production::ESTADOS;

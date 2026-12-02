@@ -35,6 +35,13 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
 
+    // Reporte de ventas con filtros (va antes del resource para que /reports/sales no se confunda con /reports/{report})
+    Route::middleware('can:modulo,"reportes"')->group(function () {
+        Route::get('reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
+        // El mismo reporte con los mismos filtros, en PDF (DomPDF) y en Excel (Laravel Excel)
+        Route::get('reports/sales/pdf', [ReportController::class, 'salesPdf'])->name('reports.sales.pdf');
+        Route::get('reports/sales/excel', [ReportController::class, 'salesExcel'])->name('reports.sales.excel');
+    });
     // El contenido del reporte lo arma generarReporte() del modelo
     Route::resource('reports', ReportController::class)->middleware('can:modulo,"reportes"');
 

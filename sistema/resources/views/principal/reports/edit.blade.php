@@ -1,11 +1,11 @@
 @extends('template.administrador')
 
-@section('title', 'REPORTES')
-@section('name_section', 'REPORTES')
+@section('title', 'REPORTES GUARDADOS')
+@section('name_section', 'REPORTES GUARDADOS')
 @section('description', 'Editar reporte')
 @section('item_section', 'Editar')
 @section('route_section', route('reports.index'))
-@section('section', 'Reportes')
+@section('section', 'Reportes guardados')
 @section('module', 'Principal')
 
 @section('content')

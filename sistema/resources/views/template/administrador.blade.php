@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DELITEX Confecciones – Sistema de gestión de pedidos, producción e inventario">
   <title>DELITEX | @yield('title')</title>
+  {{-- PWA: manifiesto, íconos y registro del service worker (paquete laravelpwa) --}}
+  @laravelPWA
   <link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
   <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 </head>
 <body>
@@ -48,9 +50,20 @@
 
   @include('partials.modal-logout')
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('js/app.js') }}"></script>
   {{-- Scripts propios de cada vista (por ejemplo, el detalle dinámico de la venta) --}}
   @stack('scripts')
+
+  {{-- Precarga (Chrome y Edge): al pasar el mouse por una opción del menú lateral, el navegador
+       ya va pidiendo esa pantalla; al hacer clic se abre casi al instante.
+       Solo son listados (GET); cerrar sesión, guardar o anular no se precargan nunca. --}}
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        { "where": { "selector_matches": ".sidebar-nav .sidebar-link" }, "eagerness": "moderate" }
+      ]
+    }
+  </script>
 </body>
 </html>

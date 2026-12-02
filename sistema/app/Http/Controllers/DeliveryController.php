@@ -9,12 +9,25 @@ use Illuminate\Http\Request;
 class DeliveryController extends Controller
 {
     // Listado de entregas con el pedido, el cliente y lo pagado
-    public function index()
+    public function index(Request $request)
     {
+        // Búsqueda por Nº de pedido, DNI o RUC, o nombre del cliente, y filtro por estado de la entrega
         $deliveries = Delivery::with(['order.customer'])
             ->with(['order' => fn ($q) => $q->withSum('payments', 'amount')])
+            ->when($request->search, function ($query, $search) {
+                $numero = (int) ltrim($search, '0');
+                $query->where(function ($q) use ($search, $numero) {
+                    $q->whereHas('order.customer', fn ($c) => $c->where('document_number', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%"));
+                    if ($numero > 0) {
+                        $q->orWhere('order_id', $numero);
+                    }
+                });
+            })
+            ->when($request->status, fn ($query, $status) => $query->where('status', $status))
             ->latest('id')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         return view('gestion.deliveries.index', compact('deliveries'));
     }
