@@ -19,6 +19,11 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             CategorySeeder::class,
+            // Datos de ejemplo para probar el sistema y ver el dashboard y los reportes con información
+            CustomerSeeder::class,
+            ProductSeeder::class,
+            OrderSeeder::class,
+            SaleSeeder::class,
         ]);
     }
 }

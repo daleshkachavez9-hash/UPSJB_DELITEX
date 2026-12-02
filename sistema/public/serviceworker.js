@@ -1,14 +1,18 @@
 // Service worker de DELITEX (PWA).
-// Guarda en la caché los estilos, scripts e imágenes del sistema para que carguen rápido,
+// Guarda en la caché los estilos, scripts, letras e imágenes del sistema para que carguen rápido,
 // y muestra la página "Sin conexión" cuando no hay internet.
 // Las pantallas (pedidos, ventas, pagos...) siempre se piden al servidor para que los datos estén al día.
 
 // Si se cambia la lista de archivos, subir la versión (delitex-v2, delitex-v3...)
-const CACHE = 'delitex-v1';
+const CACHE = 'delitex-v2';
 
 const ARCHIVOS = [
     '/offline',
     '/css/custom.css',
+    '/css/bootstrap-icons.min.css',
+    '/css/fonts/bootstrap-icons.woff2',
+    '/fonts/nunito-latin.woff2',
+    '/js/bootstrap.bundle.min.js',
     '/js/app.js',
     '/js/buscador.js',
     '/js/chart.umd.min.js',
@@ -52,8 +56,8 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Estilos, scripts e imágenes: se usan desde la caché y se actualizan por detrás
-    if (/^\/(css|js|images)\//.test(url.pathname)) {
+    // Estilos, scripts, letras e imágenes: se usan desde la caché y se actualizan por detrás
+    if (/^\/(css|js|fonts|images)\//.test(url.pathname)) {
         event.respondWith(
             caches.open(CACHE).then((cache) => cache.match(peticion).then((guardado) => {
                 const nuevo = fetch(peticion).then((respuesta) => {

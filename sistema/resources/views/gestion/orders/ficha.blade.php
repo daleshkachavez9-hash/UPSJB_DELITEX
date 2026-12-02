@@ -29,7 +29,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ficha de producción · Pedido Nº {{ $numero }} | DELITEX</title>
   <link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ asset('css/bootstrap-icons.min.css') }}">
   <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
   <style>
     body { background: #EEF1F6; }
