@@ -1,11 +1,11 @@
 @extends('template.administrador')
 
-@section('title', 'REPORTES')
-@section('name_section', 'REPORTES')
-@section('description', 'Reportes de ventas, pedidos, pagos e inventario')
+@section('title', 'REPORTES GUARDADOS')
+@section('name_section', 'REPORTES GUARDADOS')
+@section('description', 'Resúmenes del mes de ventas, pedidos, pagos, inventario y producción, guardados con su autor y fecha')
 @section('item_section', 'Inicio')
 @section('route_section', route('reports.index'))
-@section('section', 'Reportes')
+@section('section', 'Reportes guardados')
 @section('module', 'Principal')
 
 @section('content')
@@ -15,7 +15,7 @@
   <div class="module-head">
     <span class="module-icon soft-azul"><i class="bi bi-file-earmark-bar-graph"></i></span>
     <div>
-      <h3>Reportes generados</h3>
+      <h3>Reportes guardados</h3>
       <p>Total de registros encontrados: {{ $reports->count() }}</p>
     </div>
     <a href="{{ route('reports.sales') }}" class="btn btn-outline-primary ms-auto">

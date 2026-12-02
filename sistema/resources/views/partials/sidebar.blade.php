@@ -23,7 +23,7 @@
       <a href="{{ route('reports.index') }}"
          class="sidebar-link {{ request()->is(['reports*']) && ! $enReporteVentas ? 'active' : null }}"
          aria-current="{{ request()->is(['reports*']) && ! $enReporteVentas ? 'page' : null }}">
-        <i class="bi bi-file-earmark-bar-graph"></i> Reportes
+        <i class="bi bi-file-earmark-bar-graph"></i> Reportes guardados
       </a>
     @endcan
 
