@@ -13556,3 +13556,9 @@ img.brand-logo {
 .btn-export-pdf:hover, .btn-export-pdf:focus-visible { background: #8F3A4D; color: #fff; border-color: #8F3A4D; }
 .btn-export-excel { background: #DDEDE5; color: #2E6A4E; border-color: #DDEDE5; font-weight: 700; }
 .btn-export-excel:hover, .btn-export-excel:focus-visible { background: #2E6A4E; color: #fff; border-color: #2E6A4E; }
+
+/* Listas: páginas debajo de la tabla */
+.paginacion-delitex { padding: .75rem 1.25rem 1.25rem; border-top: 1px solid #EEE8DF; }
+.paginacion-delitex nav > .d-sm-flex { align-items: center; gap: .75rem; }
+.paginacion-delitex .pagination { margin-bottom: 0; }
+.paginacion-delitex p.small { margin-bottom: 0; color: #526681; }

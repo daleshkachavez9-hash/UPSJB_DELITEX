@@ -17,12 +17,27 @@
     <span class="module-icon soft-lavanda"><i class="bi bi-people"></i></span>
     <div>
       <h3>Clientes registrados</h3>
-      <p>Total de registros encontrados: {{ $customers->count() }}</p>
+      <p>Total de registros encontrados: {{ $customers->total() }}</p>
     </div>
     <a href="{{ route('customers.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-person-plus me-1"></i> Nuevo registro
     </a>
   </div>
+
+  {{-- Filtros por GET: quedan en la URL y se mantienen al cambiar de página --}}
+  <div class="card-body pb-0">
+    <form action="{{ route('customers.index') }}" method="GET" class="row g-2 align-items-center">
+      <div class="col-12 col-md-9">
+        <input type="text" name="search" class="form-control" placeholder="Buscar por DNI o RUC, o por nombre del cliente"
+               value="{{ request('search') }}">
+      </div>
+      <div class="col-12 col-md-3 d-flex gap-1">
+        <button type="submit" class="btn btn-outline-primary w-100" title="Buscar"><i class="bi bi-search"></i></button>
+        <a href="{{ route('customers.index') }}" class="btn btn-outline-secondary w-100" title="Limpiar filtros"><i class="bi bi-x-lg"></i></a>
+      </div>
+    </form>
+  </div>
+
   <div class="card-body px-0 pb-0">
     <div class="table-responsive">
       <table class="table table-hover table-delitex">
@@ -39,7 +54,7 @@
         <tbody>
           @forelse ($customers as $customer)
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $customers->firstItem() + $loop->index }}</td>
               <td>{{ $customer->documento() }}</td>
               <td>{{ $customer->name }}</td>
               <td>{{ $customer->phone }}</td>
@@ -78,6 +93,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $customers])
   </div>
 </div>
 @endsection

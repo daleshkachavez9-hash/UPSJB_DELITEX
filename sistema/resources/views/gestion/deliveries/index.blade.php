@@ -16,12 +16,34 @@
     <span class="module-icon soft-amarillo"><i class="bi bi-truck"></i></span>
     <div>
       <h3>Entregas registradas</h3>
-      <p>Total de registros encontrados: {{ $deliveries->count() }}</p>
+      <p>Total de registros encontrados: {{ $deliveries->total() }}</p>
     </div>
     <a href="{{ route('deliveries.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-plus-lg me-1"></i> Programar entrega
     </a>
   </div>
+
+  {{-- Filtros por GET: quedan en la URL y se mantienen al cambiar de página --}}
+  <div class="card-body pb-0">
+    <form action="{{ route('deliveries.index') }}" method="GET" class="row g-2 align-items-center">
+      <div class="col-12 col-md-6">
+        <input type="text" name="search" class="form-control" placeholder="Buscar por Nº de pedido, DNI o RUC, o nombre del cliente"
+               value="{{ request('search') }}">
+      </div>
+      <div class="col-12 col-md-3">
+        <select name="status" class="form-select">
+          <option value="">Todas las entregas</option>
+          <option value="pendiente" @selected(request('status') === 'pendiente')>Pendientes</option>
+          <option value="entregado" @selected(request('status') === 'entregado')>Entregadas</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3 d-flex gap-1">
+        <button type="submit" class="btn btn-outline-primary w-100" title="Buscar"><i class="bi bi-search"></i></button>
+        <a href="{{ route('deliveries.index') }}" class="btn btn-outline-secondary w-100" title="Limpiar filtros"><i class="bi bi-x-lg"></i></a>
+      </div>
+    </form>
+  </div>
+
   <div class="card-body px-0 pb-0">
     <div class="table-responsive">
       <table class="table table-hover table-delitex">
@@ -40,7 +62,7 @@
           @forelse ($deliveries as $delivery)
             @php $saldo = (float) $delivery->order->total - (float) $delivery->order->payments_sum_amount; @endphp
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $deliveries->firstItem() + $loop->index }}</td>
               <td class="text-center">
                 @can('modulo', 'seguimiento')<a href="{{ route('orders.show', $delivery->order) }}">Nº {{ str_pad($delivery->order_id, 6, '0', STR_PAD_LEFT) }}</a>@else Nº {{ str_pad($delivery->order_id, 6, '0', STR_PAD_LEFT) }}@endcan
               </td>
@@ -97,6 +119,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $deliveries])
   </div>
 </div>
 @endsection

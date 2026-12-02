@@ -16,7 +16,7 @@
     <span class="module-icon soft-amarillo"><i class="bi bi-scissors"></i></span>
     <div>
       <h3>Producción registrada</h3>
-      <p>Total de registros encontrados: {{ $productions->count() }}</p>
+      <p>Total de registros encontrados: {{ $productions->total() }}</p>
     </div>
     <a href="{{ route('productions.create') }}" class="btn btn-primary ms-auto">
       <i class="bi bi-plus-lg me-1"></i> Nueva producción
@@ -72,7 +72,7 @@
         <tbody>
           @forelse ($productions as $production)
             <tr>
-              <td class="text-center">{{ $loop->iteration }}</td>
+              <td class="text-center">{{ $productions->firstItem() + $loop->index }}</td>
               <td class="text-center">
                 @can('modulo', 'seguimiento')<a href="{{ route('orders.show', $production->order) }}">Nº {{ str_pad($production->order_id, 6, '0', STR_PAD_LEFT) }}</a>@else Nº {{ str_pad($production->order_id, 6, '0', STR_PAD_LEFT) }}@endcan
               </td>
@@ -161,6 +161,7 @@
         </tbody>
       </table>
     </div>
+    @include('partials.paginacion', ['registros' => $productions])
   </div>
 </div>
 

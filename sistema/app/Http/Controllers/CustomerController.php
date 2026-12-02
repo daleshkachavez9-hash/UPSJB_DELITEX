@@ -9,9 +9,16 @@ use Illuminate\Validation\Rule;
 class CustomerController extends Controller
 {
     // READ: listado
-    public function index()
+    public function index(Request $request)
     {
-        $customers = Customer::all();
+        // Búsqueda por DNI o RUC, o por nombre; 15 clientes por página
+        $customers = Customer::query()
+            ->when($request->search, fn ($query, $search) => $query->where(fn ($q) => $q
+                ->where('document_number', 'like', "%{$search}%")
+                ->orWhere('name', 'like', "%{$search}%")))
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString();
 
         return view('gestion.customers.index', compact('customers'));
     }

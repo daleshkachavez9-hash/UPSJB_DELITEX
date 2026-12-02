@@ -33,7 +33,8 @@ class OrderController extends Controller
             ->when($request->status, fn ($query, $status) => $query->where('status', $status))
             ->latest('order_date')
             ->latest('id')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         $estados = Order::ESTADOS;
 

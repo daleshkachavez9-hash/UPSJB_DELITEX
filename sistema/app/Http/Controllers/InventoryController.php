@@ -19,8 +19,10 @@ class InventoryController extends Controller
             ->when($request->boolean('alerts'), function ($query) {
                 $query->whereColumn('current_stock', '<=', 'minimum_stock');
             })
-            ->get()
-            ->sortBy('product.name');
+            // Ordenado por el nombre del producto (subconsulta), para poder paginar
+            ->orderBy(Product::select('name')->whereColumn('products.id', 'inventories.product_id'))
+            ->paginate(15)
+            ->withQueryString();
 
         return view('gestion.inventories.index', compact('inventories'));
     }

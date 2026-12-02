@@ -49,15 +49,24 @@
                value="{{ old('to', request('to', $hasta->toDateString())) }}">
         @error('to') <div class="invalid-feedback">{{ $message }}</div> @enderror
       </div>
-      <div class="col-12 col-md-4 col-xl-2">
-        <label for="customer_id" class="form-label">Cliente</label>
-        <select name="customer_id" id="customer_id" class="form-select @error('customer_id') is-invalid @enderror">
-          <option value="">Todos</option>
-          @foreach ($customers as $customer)
-            <option value="{{ $customer->id }}" @selected((string) request('customer_id') === (string) $customer->id)>{{ $customer->name }}</option>
-          @endforeach
-        </select>
-        @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+      <div class="col-12 col-md-8 col-xl-4">
+        <label for="customer_label" class="form-label">Cliente</label>
+        {{-- Con muchos clientes una lista sería eterna: se busca por DNI o RUC, o por nombre, en la ventana Buscar --}}
+        @php($clienteElegido = $customers->firstWhere('id', (int) request('customer_id')))
+        <div class="input-group has-validation">
+          <input type="text" id="customer_label" readonly placeholder="Todos"
+                 class="form-control bg-white @error('customer_id') is-invalid @enderror"
+                 value="{{ $clienteElegido?->name }}" title="{{ $clienteElegido ? $clienteElegido->name . ' - ' . $clienteElegido->documento() : 'Todos los clientes' }}"
+                 data-bs-toggle="modal" data-bs-target="#modalCliente" role="button">
+          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalCliente" title="Buscar cliente" aria-label="Buscar cliente">
+            <i class="bi bi-search"></i>
+          </button>
+          <button type="button" class="btn btn-outline-secondary {{ $clienteElegido ? '' : 'd-none' }}" id="quitarCliente" title="Todos los clientes" aria-label="Quitar el cliente elegido">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        </div>
+        <input type="hidden" name="customer_id" id="customer_id" value="{{ $clienteElegido?->id }}">
       </div>
       <div class="col-12 col-md-4 col-xl-2">
         <label for="user_id" class="form-label">Vendedor</label>
@@ -89,7 +98,7 @@
         </select>
         @error('origin') <div class="invalid-feedback">{{ $message }}</div> @enderror
       </div>
-      <div class="col-12 d-flex flex-wrap gap-2 justify-content-end">
+      <div class="col-12 col-md col-xl d-flex flex-wrap gap-2 justify-content-end">
         <a href="{{ route('reports.sales') }}" class="btn btn-outline-secondary">
           <i class="bi bi-x-lg me-1"></i> Limpiar filtros
         </a>
@@ -274,9 +283,44 @@
     </div>
   </div>
 </div>
+{{-- Ventana para buscar al cliente (la misma de pedidos y ventas) --}}
+@include('partials.modal-buscar', [
+  'id' => 'modalCliente',
+  'titulo' => 'Buscar cliente',
+  'placeholder' => 'Escriba el DNI o RUC, o el nombre del cliente',
+  'columnas' => ['Documento', 'Nombre', 'Teléfono'],
+  'filas' => $customers->map(fn ($c) => [
+    'id' => $c->id,
+    'texto' => $c->document_number . ' ' . $c->name,
+    'celdas' => [$c->documento(), $c->name, $c->phone ?? '—'],
+    'datos' => ['label' => $c->name, 'documento' => $c->documento()],
+  ])->all(),
+])
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/buscador.js') }}"></script>
+<script>
+  // Cliente elegido en la ventana: se guarda su id para filtrar y se muestra su nombre
+  const etiquetaCliente = document.getElementById('customer_label');
+  const idCliente = document.getElementById('customer_id');
+  const quitarCliente = document.getElementById('quitarCliente');
+
+  document.getElementById('modalCliente').addEventListener('buscador:elegido', e => {
+    idCliente.value = e.detail.id;
+    etiquetaCliente.value = e.detail.label;
+    etiquetaCliente.title = e.detail.label + ' - ' + e.detail.documento;
+    quitarCliente.classList.remove('d-none');
+  });
+
+  // La ✕ vuelve a "Todos los clientes"
+  quitarCliente.addEventListener('click', () => {
+    idCliente.value = '';
+    etiquetaCliente.value = '';
+    etiquetaCliente.title = 'Todos los clientes';
+    quitarCliente.classList.add('d-none');
+  });
+</script>
 {{-- Chart.js está dentro del proyecto (public/js), así funciona sin internet --}}
 <script src="{{ asset('js/chart.umd.min.js') }}"></script>
 {{-- Colores y estilo común de los gráficos de DELITEX --}}
