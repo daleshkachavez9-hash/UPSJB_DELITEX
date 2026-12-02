@@ -144,4 +144,20 @@
       </li>
     </ul>
   </div>
+  {{-- El menú recuerda hasta dónde se había bajado: al abrir otra pantalla no vuelve arriba.
+       Va al final del menú (y no en app.js) para que se acomode con su alto real, antes de que la pantalla se dibuje. --}}
+  <script>
+    (() => {
+      const menu = document.querySelector('.sidebar-nav');
+      const guardado = sessionStorage.getItem('delitex-menu-scroll');
+      if (guardado !== null) {
+        menu.scrollTop = Number(guardado);
+      }
+      // Si la opción de la pantalla actual quedó fuera de vista, se muestra
+      menu.querySelector('.sidebar-link.active')?.scrollIntoView({ block: 'nearest' });
+      const guardar = () => sessionStorage.setItem('delitex-menu-scroll', menu.scrollTop);
+      menu.addEventListener('click', guardar);
+      window.addEventListener('pagehide', guardar);
+    })();
+  </script>
 </aside>

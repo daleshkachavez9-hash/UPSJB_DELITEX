@@ -54,5 +54,16 @@
   <script src="{{ asset('js/app.js') }}"></script>
   {{-- Scripts propios de cada vista (por ejemplo, el detalle dinámico de la venta) --}}
   @stack('scripts')
+
+  {{-- Precarga (Chrome y Edge): al pasar el mouse por una opción del menú lateral, el navegador
+       ya va pidiendo esa pantalla; al hacer clic se abre casi al instante.
+       Solo son listados (GET); cerrar sesión, guardar o anular no se precargan nunca. --}}
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        { "where": { "selector_matches": ".sidebar-nav .sidebar-link" }, "eagerness": "moderate" }
+      ]
+    }
+  </script>
 </body>
 </html>

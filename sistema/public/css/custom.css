@@ -13577,11 +13577,11 @@ html { background-color: #F8F5F0; }
 ::view-transition-group(menu-lateral),
 ::view-transition-old(menu-lateral),
 ::view-transition-new(menu-lateral) { animation: none; }
-::view-transition-group(barra-superior) { animation-duration: .25s; }
-::view-transition-old(root) { animation: dx-salir .16s ease-in both; }
-::view-transition-new(root) { animation: dx-entrar .34s cubic-bezier(.2, .7, .3, 1) both; }
+::view-transition-group(barra-superior) { animation-duration: .15s; }
+::view-transition-old(root) { animation: dx-salir .1s ease-in both; }
+::view-transition-new(root) { animation: dx-entrar .2s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes dx-salir { to { opacity: 0; } }
-@keyframes dx-entrar { from { opacity: 0; transform: translateY(10px); } }
+@keyframes dx-entrar { from { opacity: 0; transform: translateY(6px); } }
 
 /* Botones: cambian de color suavemente y se "hunden" un poco al presionarlos */
 .btn {
