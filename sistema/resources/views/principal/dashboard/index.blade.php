@@ -280,46 +280,9 @@
 @push('scripts')
 {{-- Chart.js está dentro del proyecto (public/js), así funciona sin internet --}}
 <script src="{{ asset('js/chart.umd.min.js') }}"></script>
+{{-- Colores y estilo común de los gráficos de DELITEX --}}
+<script src="{{ asset('js/graficos.js') }}"></script>
 <script>
-  // Colores de DELITEX (los mismos de custom.css)
-  const colores = {
-    tinta: '#2B3A52',
-    pizarra: '#526681',
-    azul: '#9BBDE0',
-    azulFuerte: '#3F6690',
-    lavanda: '#B6A3DB',
-    lavandaFuerte: '#5A4682',
-    salvia: '#93C9AE',
-    amarillo: '#EDCF6F',
-    rosa: '#E6A9B6',
-    rejilla: '#EEE8DF',
-  };
-  const soles = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
-
-  // Estilo común de todos los gráficos
-  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-  Chart.defaults.font.size = 12;
-  Chart.defaults.color = colores.pizarra;
-  Chart.defaults.maintainAspectRatio = false;
-  Chart.defaults.plugins.legend.display = false;
-  Object.assign(Chart.defaults.plugins.tooltip, {
-    backgroundColor: colores.tinta,
-    padding: 10,
-    cornerRadius: 10,
-    boxPadding: 4,
-    usePointStyle: true,
-  });
-  Chart.defaults.plugins.tooltip.titleFont = { weight: '700' };
-
-  // Ejes sin bordes y con rejilla suave
-  const ejeValores = (extra = {}) => ({
-    beginAtZero: true,
-    border: { display: false },
-    grid: { color: colores.rejilla },
-    ticks: { precision: 0, ...extra },
-  });
-  const ejeEtiquetas = { border: { display: false }, grid: { display: false } };
-
   @if ($graficos['ventas'])
     // Líneas: la tendencia de las ventas en el tiempo
     (() => {
@@ -352,7 +315,7 @@
           interaction: { mode: 'index', intersect: false },
           scales: {
             x: ejeEtiquetas,
-            y: ejeValores({ callback: (valor) => 'S/ ' + valor }),
+            y: ejeValores({ callback: solesCorto, maxTicksLimit: 6 }),
           },
           plugins: {
             tooltip: { callbacks: { label: (item) => ' ' + soles.format(item.parsed.y) } },

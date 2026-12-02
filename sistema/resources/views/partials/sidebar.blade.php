@@ -14,9 +14,15 @@
       <i class="bi bi-grid-1x2"></i> Dashboard
     </a>
     @can('modulo', 'reportes')
+      @php($enReporteVentas = request()->routeIs('reports.sales'))
+      <a href="{{ route('reports.sales') }}"
+         class="sidebar-link {{ $enReporteVentas ? 'active' : null }}"
+         aria-current="{{ $enReporteVentas ? 'page' : null }}">
+        <i class="bi bi-graph-up-arrow"></i> Reporte de ventas
+      </a>
       <a href="{{ route('reports.index') }}"
-         class="sidebar-link {{ request()->is(['reports*']) ? 'active' : null }}"
-         aria-current="{{ request()->is(['reports*']) ? 'page' : null }}">
+         class="sidebar-link {{ request()->is(['reports*']) && ! $enReporteVentas ? 'active' : null }}"
+         aria-current="{{ request()->is(['reports*']) && ! $enReporteVentas ? 'page' : null }}">
         <i class="bi bi-file-earmark-bar-graph"></i> Reportes
       </a>
     @endcan

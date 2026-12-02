@@ -18,7 +18,10 @@
       <h3>Reportes generados</h3>
       <p>Total de registros encontrados: {{ $reports->count() }}</p>
     </div>
-    <a href="{{ route('reports.create') }}" class="btn btn-primary ms-auto">
+    <a href="{{ route('reports.sales') }}" class="btn btn-outline-primary ms-auto">
+      <i class="bi bi-graph-up-arrow me-1"></i> Reporte de ventas
+    </a>
+    <a href="{{ route('reports.create') }}" class="btn btn-primary">
       <i class="bi bi-plus-lg me-1"></i> Nuevo reporte
     </a>
   </div>

@@ -35,6 +35,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
 
+    // Reporte de ventas con filtros (va antes del resource para que /reports/sales no se confunda con /reports/{report})
+    Route::get('reports/sales', [ReportController::class, 'sales'])->name('reports.sales')->middleware('can:modulo,"reportes"');
     // El contenido del reporte lo arma generarReporte() del modelo
     Route::resource('reports', ReportController::class)->middleware('can:modulo,"reportes"');
 
