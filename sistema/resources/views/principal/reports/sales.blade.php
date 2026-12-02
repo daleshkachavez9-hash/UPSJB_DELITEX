@@ -19,9 +19,18 @@
       <h3>Reporte de ventas</h3>
       <p>Del {{ $desde->format('d/m/Y') }} al {{ $hasta->format('d/m/Y') }} · {{ $resumen['cantidad'] }} {{ $resumen['cantidad'] === 1 ? 'venta' : 'ventas' }}</p>
     </div>
-    <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary ms-auto">
-      <i class="bi bi-file-earmark-bar-graph me-1"></i> Reportes guardados
-    </a>
+    {{-- PDF y Excel usan los mismos filtros que se ven en pantalla (request()->query()) --}}
+    <div class="d-flex flex-wrap gap-2 ms-auto">
+      <a href="{{ route('reports.sales.pdf', request()->query()) }}" target="_blank" rel="noopener" class="btn btn-export-pdf">
+        <i class="bi bi-file-earmark-pdf me-1"></i> PDF
+      </a>
+      <a href="{{ route('reports.sales.excel', request()->query()) }}" class="btn btn-export-excel">
+        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Excel
+      </a>
+      <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-file-earmark-bar-graph me-1"></i> Reportes guardados
+      </a>
+    </div>
   </div>
 
   <div class="card-body">

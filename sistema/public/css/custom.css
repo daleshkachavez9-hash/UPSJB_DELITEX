@@ -13543,3 +13543,9 @@ img.brand-logo {
   .chart-kpis { margin-left: 0; text-align: left; width: 100%; }
   .chart-box-lg { height: 240px; }
 }
+
+/* Reporte de ventas: botones para exportar */
+.btn-export-pdf { background: #F3DDE1; color: #8F3A4D; border-color: #F3DDE1; font-weight: 700; }
+.btn-export-pdf:hover, .btn-export-pdf:focus-visible { background: #8F3A4D; color: #fff; border-color: #8F3A4D; }
+.btn-export-excel { background: #DDEDE5; color: #2E6A4E; border-color: #DDEDE5; font-weight: 700; }
+.btn-export-excel:hover, .btn-export-excel:focus-visible { background: #2E6A4E; color: #fff; border-color: #2E6A4E; }

@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SalesExport;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Report;
 use App\Models\Sale;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -54,6 +57,56 @@ class ReportController extends Controller
             'desde', 'hasta', 'ventas', 'resumen', 'grafico', 'porVendedor',
             'customers', 'users', 'categories', 'origenes'
         ));
+    }
+
+    // El mismo reporte en PDF (DomPDF): se abre en otra pestaña para verlo, imprimirlo o descargarlo
+    public function salesPdf(Request $request)
+    {
+        [$desde, $hasta, $ventas] = $this->filtrarVentas($request);
+        $dePedidos = $ventas->whereNotNull('order_id')->sum('total');
+
+        $pdf = Pdf::loadView('principal.reports.sales-pdf', [
+            'desde' => $desde,
+            'hasta' => $hasta,
+            'ventas' => $ventas,
+            'filtros' => $this->nombresFiltros($request),
+            'resumen' => [
+                'cantidad' => $ventas->count(),
+                'total' => $ventas->sum('total'),
+                'igv' => $ventas->sum('igv'),
+                'pedidos' => $dePedidos,
+                'directas' => $ventas->sum('total') - $dePedidos,
+            ],
+        ])->setPaper('a4')
+            // Guarda solo las letras usadas de la fuente: el PDF pesa mucho menos
+            ->setOption('isFontSubsettingEnabled', true);
+
+        return $pdf->stream($this->nombreArchivo($desde, $hasta, 'pdf'));
+    }
+
+    // El mismo reporte en Excel (Laravel Excel): se descarga como .xlsx
+    public function salesExcel(Request $request)
+    {
+        [$desde, $hasta, $ventas] = $this->filtrarVentas($request);
+
+        return Excel::download(new SalesExport($ventas), $this->nombreArchivo($desde, $hasta, 'xlsx'));
+    }
+
+    // Lo que se eligió en cada filtro, para mostrarlo en el PDF
+    private function nombresFiltros(Request $request): array
+    {
+        return [
+            'Cliente' => $request->customer_id ? Customer::find($request->customer_id)?->name : 'Todos',
+            'Vendedor' => $request->user_id ? User::find($request->user_id)?->name : 'Todos',
+            'Categoría' => $request->category_id ? Category::find($request->category_id)?->name : 'Todas',
+            'Tipo de venta' => self::ORIGENES[$request->origin] ?? 'Todas',
+        ];
+    }
+
+    // Ejemplo: reporte-ventas-01-12-2026-al-02-12-2026.pdf
+    private function nombreArchivo(Carbon $desde, Carbon $hasta, string $extension): string
+    {
+        return 'reporte-ventas-' . $desde->format('d-m-Y') . '-al-' . $hasta->format('d-m-Y') . '.' . $extension;
     }
 
     // Valida los filtros y devuelve el periodo y las ventas encontradas
