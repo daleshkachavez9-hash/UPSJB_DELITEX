@@ -13487,3 +13487,59 @@ img.brand-logo {
 @keyframes bienvenida-entrada { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bienvenida-fondo { animation: none; } }
 @media (max-width: 400px) { .bienvenida-card { padding: 1.75rem 1.25rem; } .bienvenida-card h2 { font-size: 1.3rem; } }
+
+/* Dashboard: tarjetas de gráficos (Chart.js) */
+.chart-card { height: 100%; }
+.chart-card .card-body { display: flex; flex-direction: column; padding: 1.25rem 1.35rem; }
+.chart-head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.chart-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: .75rem;
+  font-size: 1.2rem;
+}
+.chart-title { font-size: 1.02rem; font-weight: 800; color: #2B3A52; margin: 0; }
+.chart-sub { font-size: .82rem; color: #526681; margin: .1rem 0 0; }
+.chart-kpis { display: flex; gap: 1.5rem; margin-left: auto; text-align: right; }
+.chart-kpi-value { font-size: 1.15rem; font-weight: 800; color: #2B3A52; line-height: 1.2; }
+.chart-kpi-label { font-size: .75rem; color: #526681; text-transform: uppercase; letter-spacing: .04em; }
+.chart-box { position: relative; height: 260px; }
+.chart-box-lg { height: 300px; }
+.chart-box-dona { height: 210px; }
+.chart-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.chart-centro-valor { font-size: 2rem; font-weight: 800; color: #2B3A52; line-height: 1; }
+.chart-centro-texto { font-size: .8rem; color: #526681; }
+.chart-leyenda { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .45rem; }
+.chart-leyenda li { display: flex; align-items: center; gap: .55rem; font-size: .88rem; color: #3A4659; }
+.chart-leyenda strong { margin-left: auto; color: #2B3A52; }
+.chart-punto { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.chart-vacio {
+  flex: 1;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  text-align: center;
+  color: #526681;
+  background: #F8F5F0;
+  border-radius: .75rem;
+  font-size: .9rem;
+}
+.chart-vacio i { font-size: 1.8rem; color: #9BBDE0; }
+@media (max-width: 575.98px) {
+  .chart-kpis { margin-left: 0; text-align: left; width: 100%; }
+  .chart-box-lg { height: 240px; }
+}
